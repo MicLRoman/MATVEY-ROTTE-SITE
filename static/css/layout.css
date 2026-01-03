@@ -1,0 +1,272 @@
+/* --- ОСНОВНОЙ КОНТЕЙНЕР --- */
+#ui-layer {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100vh;
+    opacity: 1; 
+    pointer-events: none; 
+}
+
+#ui-layer * {
+    pointer-events: auto;
+}
+
+.scroll-container {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    touch-action: none; 
+}
+
+/* --- БАЗА СЕКЦИЙ --- */
+section {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: transparent; 
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(100%); 
+}
+
+section.active-section {
+    transform: translateY(0);
+}
+
+/* =========================================
+   THEME 0: HERO (Transparent)
+   ========================================= */
+#section-0 {
+    z-index: 10;
+    background: transparent; 
+    position: absolute; 
+}
+
+#section-0 .content, 
+#section-0 .scroll-hint {
+    position: relative;
+    z-index: 5;
+    opacity: 0;
+    transition: opacity 2s ease;
+    transform: translateY(20px);
+}
+
+#section-0 .content.visible, 
+#section-0 .scroll-hint.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   THEME 1: JOHNNY CORP (Black & White)
+   ========================================= */
+#section-1 {
+    z-index: 9;
+    background-color: #000;
+    border-top: 1px solid #333;
+    display: block; 
+    overflow-y: auto; 
+    padding-top: 100px; 
+    
+    /* Strict Font */
+    --theme-color: #fff;
+    --theme-bg: #000;
+}
+
+#section-1 .jc-title { color: #fff; text-transform: uppercase; letter-spacing: 4px; border-bottom: 2px solid #fff; display: inline-block; }
+#section-1 .jc-card {
+    background: #000;
+    border: 1px solid #333;
+    color: #fff;
+    border-radius: 0; /* Square strict corners */
+}
+#section-1 .jc-card:hover {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+}
+#section-1 .jc-card:hover h3, 
+#section-1 .jc-card:hover p,
+#section-1 .jc-card:hover .date { color: #000; }
+
+/* =========================================
+   THEME 2: MBZUAI & DEV (LinkedIn Blue)
+   ========================================= */
+#section-2 {
+    z-index: 8;
+    background-color: #f3f2ef; /* Light gray like LinkedIn bg */
+    color: #000; /* Dark text */
+    display: block; 
+    overflow-y: auto; 
+    padding-top: 100px; 
+}
+
+#section-2 .jc-title { 
+    color: #0a66c2; /* LinkedIn Blue */
+    font-weight: 700; 
+    background: #fff;
+    padding: 5px 15px;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#section-2 .jc-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    color: #333;
+    border-radius: 8px; /* Rounded corners */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+#section-2 .jc-card h3 { color: #0a66c2; }
+#section-2 .jc-card p { color: #555; }
+#section-2 .jc-card .date { color: #777; font-weight: 600; }
+#section-2 .jc-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(10, 102, 194, 0.15);
+    border-color: #0a66c2;
+}
+
+/* =========================================
+   THEME 3: SPORT (Toxic Green)
+   ========================================= */
+#section-3 {
+    z-index: 7;
+    background-color: #051a05; /* Dark Green */
+    display: block; 
+    overflow-y: auto; 
+    padding-top: 100px; 
+    background-image: repeating-linear-gradient(
+        45deg,
+        rgba(0, 255, 0, 0.03) 0px,
+        rgba(0, 255, 0, 0.03) 2px,
+        transparent 2px,
+        transparent 10px
+    );
+}
+
+#section-3 .jc-title { 
+    color: #39ff14; /* Neon Green */
+    font-style: italic;
+    font-weight: 900;
+    font-size: 2.5rem;
+    text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+}
+
+#section-3 .jc-card {
+    background: rgba(0, 20, 0, 0.8);
+    border: 1px solid #39ff14;
+    color: #fff;
+    transform: skewX(-10deg); /* Aggressive skew */
+    border-radius: 0;
+}
+#section-3 .jc-card > * { transform: skewX(10deg); /* Unskew text */ }
+
+#section-3 .jc-card h3 { color: #39ff14; text-transform: uppercase; font-style: italic; }
+#section-3 .jc-card:hover {
+    background: #39ff14;
+    color: #000;
+    box-shadow: 0 0 20px #39ff14;
+}
+#section-3 .jc-card:hover h3,
+#section-3 .jc-card:hover p,
+#section-3 .jc-card:hover .date { color: #000; }
+
+/* =========================================
+   THEME 4: LIFE / PHILOSOPHY (Deep Purple)
+   ========================================= */
+#section-4 {
+    z-index: 6;
+    background: linear-gradient(180deg, #1a0b2e 0%, #3a0ca3 100%);
+    display: flex; 
+    flex-direction: column;
+    justify-content: center; /* Centered content */
+    overflow-y: auto; 
+}
+
+#section-4 .jc-title {
+    color: #e0aaff;
+    font-family: 'Manrope', serif;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+#section-4 .jc-content {
+    max-width: 800px;
+}
+
+#section-4 .quote-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 3rem;
+    border-radius: 20px;
+    text-align: center;
+}
+
+#section-4 h2 {
+    font-size: 2rem;
+    line-height: 1.4;
+    color: #fff;
+    font-style: italic;
+    margin-bottom: 2rem;
+}
+
+#section-4 .author {
+    color: #c77dff;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* --- COMMON TYPOGRAPHY --- */
+h1 {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 10vw, 8rem);
+    text-transform: uppercase;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    text-align: center;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+
+.subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: #aaa;
+    margin-top: 2rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    background: rgba(0,0,0,0.3);
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+.jc-content {
+    margin: 0 auto;
+    text-align: left;
+    max-width: 1200px;
+    width: 90%;
+    padding-bottom: 100px;
+}
+
+.jc-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.jc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }

@@ -1,0 +1,181 @@
+/* --- ЭФФЕКТ СТЕКЛА И ТРЕЩИН --- */
+.glass-barrier {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 20; 
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    pointer-events: none; 
+    
+    background: rgba(255, 255, 255, 0.0); 
+    backdrop-filter: blur(0px);
+    transition: all 0.2s ease-out;
+}
+
+.glass-barrier.stressed {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(4px);
+}
+
+.shattered {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.crack-line {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.5);
+    width: 80vw;
+    height: 80vh;
+    opacity: 0;
+    transition: opacity 0.1s;
+    pointer-events: none;
+    
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.9);
+    stroke-width: 2;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+}
+
+/* --- КАРТОЧКИ --- */
+.jc-content {
+    position: relative;
+    z-index: 5;
+}
+
+.jc-card {
+    background: rgba(10, 10, 10, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+    color: #fff;
+    display: block;
+}
+
+.jc-card:hover {
+    border-color: #ff4800;
+    transform: translateY(-5px);
+}
+
+.jc-card h3 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.jc-card p {
+    font-size: 0.9rem;
+    color: #aaa;
+    line-height: 1.5;
+}
+
+.jc-card .date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: #666;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+/* --- SCROLL HINT --- */
+.scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translate(-50%, 0); opacity: 0.5; }
+    50% { transform: translate(-50%, 10px); opacity: 0.2; }
+}
+
+/* --- BACK BUTTON (Стиль шарика) --- */
+.back-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    
+    /* Стеклянный стиль */
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.1) 60%, rgba(255,255,255,0.05) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 
+        0 0 15px rgba(255, 255, 255, 0.3), 
+        inset 0 0 10px rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+    
+    z-index: 999;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none; /* Скрыта и некликабельна по умолчанию */
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #000;
+    font-size: 1.2rem;
+}
+
+.back-btn.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.back-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.6), inset 0 0 15px rgba(255, 255, 255, 0.4);
+}
+
+.back-btn i {
+    filter: drop-shadow(0 0 2px rgba(255,255,255,0.8));
+}
+
+/* --- SKIP BUTTON --- */
+#skip-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 12px 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    z-index: 100;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+    border-radius: 4px;
+}
+
+#skip-btn:hover {
+    background: rgba(255, 72, 0, 0.1);
+    border-color: #ff4800;
+    color: #fff;
+    box-shadow: 0 0 15px rgba(255, 72, 0, 0.2);
+}

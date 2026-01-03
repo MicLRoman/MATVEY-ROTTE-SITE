@@ -1,0 +1,65 @@
+:root {
+    --accent: #ff4800; 
+    --bg-dark: #050505;
+}
+
+body {
+    margin: 0;
+    background-color: #000;
+    color: #fff;
+    font-family: 'Manrope', sans-serif;
+    overflow: hidden; 
+    height: 100vh;
+    width: 100vw;
+}
+
+/* LAYER 0: Видео */
+#intro-video {
+    /* ВАЖНО: absolute — привязывается к секции (section-0) */
+    position: absolute; 
+    top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover; 
+    
+    z-index: 2; 
+    
+    opacity: 0; 
+    transition: opacity 1s ease-in-out;
+    filter: brightness(0.7) contrast(1.1);
+}
+
+/* LAYER 0: Градиенты */
+
+.glow-spot {
+    position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 60vw; height: 60vw;
+    background: radial-gradient(circle, rgba(255, 72, 0, 0.15) 0%, rgba(0,0,0,0) 70%);
+    filter: blur(80px);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* LAYER 1: Канвас (шарики) */
+#canvas-container {
+    position: absolute; /* Двигается вместе с секцией */
+    top: 0; left: 0; width: 100%; height: 100%;
+    
+    z-index: 1; /* Поверх видео */
+    
+    pointer-events: auto; 
+}
+
+/* LAYER 99: Шум (оставляем fixed, чтобы был всегда) */
+.noise-overlay {
+    position: fixed; 
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 99;
+    opacity: 0.08; 
+    pointer-events: none;
+    background: url('https://grainy-gradients.vercel.app/noise.svg');
+    filter: contrast(170%);
+}
+
+#loader, #skip-btn {
+    z-index: 100;
+}
