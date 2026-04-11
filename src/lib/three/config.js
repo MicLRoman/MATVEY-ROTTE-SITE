@@ -14,19 +14,17 @@ export const config = {
     liquidEntrySpeed: 0.25, 
 };
 
-// "The Best Of" - сокращенный список для короткого и насыщенного полета
-// Мы будем показывать их по 2 штуки в ряд, так что порядок важен
 const rawPhrases = [
     "Ушла эпоха DANO 🌟", 
-    "Johnny Corp: 3 года",
+    "Hedge Fund Aspirations",
     
-    "MVP - это исследование",
+    "AI Video Agency",
     "Сломана нога = Нет мотивации",
     
     "Основы статистики",
     "Везение - это закономерность",
     
-    "Страх осуждения",
+    "Quantitative Trading",
     "Амбиции > Система",
     
     "Отношения как трейдинг",
@@ -37,10 +35,10 @@ const rawPhrases = [
     
     "Risk Management",
     "Decision Making",
-    "Junior Regret Optimizer",
+    "Product & Tech Lead",
     "Data Driven",
-    "Johnny ~(˘▾˘~)"
+    "Junior Regret Optimizer"
 ];
 
 // Финальная фраза (будет одна в центре)
-export const phrases = [...rawPhrases, "MATVEY ROTTE"];
+export const phrases = [...rawPhrases, "MIKHAIL SHCHEGOLEV"];

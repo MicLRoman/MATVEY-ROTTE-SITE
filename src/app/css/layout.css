@@ -1,130 +1,97 @@
-/* --- ОСНОВНОЙ КОНТЕЙНЕР --- */
-#ui-layer {
-    position: relative;
-    z-index: 10;
-    width: 100%;
-    height: 100vh;
-    opacity: 1; 
-    pointer-events: none; 
-}
-
-#ui-layer * {
-    pointer-events: auto;
-}
-
-.scroll-container {
-    position: relative;
-    height: 100vh;
-    width: 100%;
-    touch-action: none; 
-}
-
 /* --- БАЗА СЕКЦИЙ --- */
 section {
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    overflow: hidden; 
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     background: transparent; 
-    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    transform: translateY(100%); 
-}
-
-section.active-section {
-    transform: translateY(0);
 }
 
 /* =========================================
-   THEME 0: HERO (Transparent)
+   THEME 0: HERO (Transparent / Particle Field)
    ========================================= */
-#section-0 {
+#hero {
     z-index: 10;
-    background: transparent; 
-    position: absolute; 
+    min-height: 100vh;
+    overflow: hidden;
 }
 
-#section-0 .content, 
-#section-0 .scroll-hint {
+#hero .content {
     position: relative;
     z-index: 5;
-    opacity: 0;
-    transition: opacity 2s ease;
-    transform: translateY(20px);
+    pointer-events: auto;
 }
 
-#section-0 .content.visible, 
-#section-0 .scroll-hint.visible {
-    opacity: 1;
-    transform: translateY(0);
+#canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; 
 }
 
 /* =========================================
    THEME 1: JOHNNY CORP (Black & White)
    ========================================= */
-#section-1 {
-    z-index: 9;
+#experience {
     background-color: #000;
     border-top: 1px solid #333;
-    display: block; 
-    overflow-y: auto; 
-    padding-top: 100px; 
-    
-    /* Strict Font */
+    padding: 100px 0;
     --theme-color: #fff;
     --theme-bg: #000;
 }
 
-#section-1 .jc-title { color: #fff; text-transform: uppercase; letter-spacing: 4px; border-bottom: 2px solid #fff; display: inline-block; }
-#section-1 .jc-card {
+#experience .jc-title { color: #fff; text-transform: uppercase; letter-spacing: 4px; border-bottom: 2px solid #fff; display: inline-block; margin-bottom: 2rem;}
+#experience .jc-card {
     background: #000;
     border: 1px solid #333;
     color: #fff;
-    border-radius: 0; /* Square strict corners */
+    border-radius: 0; 
 }
-#section-1 .jc-card:hover {
+#experience .jc-card:hover {
     background: #fff;
     color: #000;
     border-color: #fff;
 }
-#section-1 .jc-card:hover h3, 
-#section-1 .jc-card:hover p,
-#section-1 .jc-card:hover .date { color: #000; }
+#experience .jc-card:hover h3, 
+#experience .jc-card:hover p,
+#experience .jc-card:hover .date { color: #000; }
 
 /* =========================================
    THEME 2: MBZUAI & DEV (LinkedIn Blue)
    ========================================= */
-#section-2 {
-    z-index: 8;
-    background-color: #f3f2ef; /* Light gray like LinkedIn bg */
-    color: #000; /* Dark text */
-    display: block; 
-    overflow-y: auto; 
-    padding-top: 100px; 
+#projects {
+    background-color: #f3f2ef; 
+    color: #000; 
+    padding: 100px 0;
 }
 
-#section-2 .jc-title { 
-    color: #0a66c2; /* LinkedIn Blue */
+#projects .jc-title { 
+    color: #0a66c2; 
     font-weight: 700; 
     background: #fff;
     padding: 5px 15px;
     border-radius: 4px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: inline-block;
+    margin-bottom: 2rem;
 }
 
-#section-2 .jc-card {
+#projects .jc-card {
     background: #fff;
     border: 1px solid #e0e0e0;
     color: #333;
-    border-radius: 8px; /* Rounded corners */
+    border-radius: 8px; 
     box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
-#section-2 .jc-card h3 { color: #0a66c2; }
-#section-2 .jc-card p { color: #555; }
-#section-2 .jc-card .date { color: #777; font-weight: 600; }
-#section-2 .jc-card:hover {
+#projects .jc-card h3 { color: #0a66c2; }
+#projects .jc-card p { color: #555; }
+#projects .jc-card .date { color: #777; font-weight: 600; }
+#projects .jc-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 20px rgba(10, 102, 194, 0.15);
     border-color: #0a66c2;
@@ -133,12 +100,9 @@ section.active-section {
 /* =========================================
    THEME 3: SPORT (Toxic Green)
    ========================================= */
-#section-3 {
-    z-index: 7;
-    background-color: #051a05; /* Dark Green */
-    display: block; 
-    overflow-y: auto; 
-    padding-top: 100px; 
+#education {
+    background-color: #051a05; 
+    padding: 100px 0;
     background-image: repeating-linear-gradient(
         45deg,
         rgba(0, 255, 0, 0.03) 0px,
@@ -148,57 +112,60 @@ section.active-section {
     );
 }
 
-#section-3 .jc-title { 
-    color: #39ff14; /* Neon Green */
+#education .jc-title { 
+    color: #39ff14; 
     font-style: italic;
     font-weight: 900;
     font-size: 2.5rem;
     text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+    display: inline-block;
+    margin-bottom: 2rem;
 }
 
-#section-3 .jc-card {
+#education .jc-card {
     background: rgba(0, 20, 0, 0.8);
     border: 1px solid #39ff14;
     color: #fff;
-    transform: skewX(-10deg); /* Aggressive skew */
+    transform: skewX(-10deg); 
     border-radius: 0;
 }
-#section-3 .jc-card > * { transform: skewX(10deg); /* Unskew text */ }
+#education .jc-card > * { transform: skewX(10deg); }
 
-#section-3 .jc-card h3 { color: #39ff14; text-transform: uppercase; font-style: italic; }
-#section-3 .jc-card:hover {
+#education .jc-card h3 { color: #39ff14; text-transform: uppercase; font-style: italic; }
+#education .jc-card:hover {
     background: #39ff14;
     color: #000;
     box-shadow: 0 0 20px #39ff14;
 }
-#section-3 .jc-card:hover h3,
-#section-3 .jc-card:hover p,
-#section-3 .jc-card:hover .date { color: #000; }
+#education .jc-card:hover h3,
+#education .jc-card:hover p,
+#education .jc-card:hover .date { color: #000; }
 
 /* =========================================
    THEME 4: LIFE / PHILOSOPHY (Deep Purple)
    ========================================= */
-#section-4 {
-    z-index: 6;
+#human-layer {
     background: linear-gradient(180deg, #1a0b2e 0%, #3a0ca3 100%);
-    display: flex; 
+    padding: 100px 0;
+    display: flex;
     flex-direction: column;
-    justify-content: center; /* Centered content */
-    overflow-y: auto; 
+    justify-content: center;
 }
 
-#section-4 .jc-title {
+#human-layer .jc-title {
     color: #e0aaff;
     font-family: 'Manrope', serif;
     font-weight: 300;
     letter-spacing: 2px;
+    display: inline-block;
+    margin-bottom: 2rem;
 }
 
-#section-4 .jc-content {
+#human-layer .jc-content {
     max-width: 800px;
 }
 
-#section-4 .quote-card {
+#human-layer .quote-card {
     background: rgba(255, 255, 255, 0.05);
     backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.2);
@@ -207,7 +174,7 @@ section.active-section {
     text-align: center;
 }
 
-#section-4 h2 {
+#human-layer h2 {
     font-size: 2rem;
     line-height: 1.4;
     color: #fff;
@@ -215,7 +182,7 @@ section.active-section {
     margin-bottom: 2rem;
 }
 
-#section-4 .author {
+#human-layer .author {
     color: #c77dff;
     font-size: 1rem;
     text-transform: uppercase;
@@ -232,6 +199,8 @@ h1 {
     line-height: 0.9;
     text-align: center;
     text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    position: relative;
+    z-index: 5;
 }
 
 .subtitle {
@@ -245,6 +214,9 @@ h1 {
     background: rgba(0,0,0,0.3);
     padding: 5px 10px;
     border-radius: 4px;
+    position: relative;
+    z-index: 5;
+    display: inline-block;
 }
 
 .jc-content {
@@ -252,13 +224,6 @@ h1 {
     text-align: left;
     max-width: 1200px;
     width: 90%;
-    padding-bottom: 100px;
-}
-
-.jc-title {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 1.5rem;
-    margin-bottom: 2rem;
 }
 
 .jc-grid {
@@ -267,6 +232,47 @@ h1 {
     gap: 2rem;
 }
 
-::-webkit-scrollbar { width: 6px; }
+/* Base native native scrollbars */
+::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: #050505; }
-::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: #444; border-radius: 4px; }
+
+/* =========================================
+   MOBILE OPTIMIZATIONS
+   ========================================= */
+@media screen and (max-width: 768px) {
+    section {
+        padding: 50px 0 !important;
+        min-height: auto;
+    }
+    #hero {
+        min-height: 100vh;
+        padding: 0 !important;
+    }
+    
+    .jc-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .jc-content {
+        width: 85%;
+        padding-top: 2rem;
+    }
+    
+    #human-layer .quote-card {
+        padding: 1.5rem;
+    }
+    
+    #human-layer h2 {
+        font-size: 1.2rem;
+    }
+    
+    #education .jc-title,
+    #projects .jc-title,
+    #experience .jc-title,
+    #human-layer .jc-title {
+        font-size: 1.2rem;
+        margin-bottom: 1.5rem;
+    }
+}

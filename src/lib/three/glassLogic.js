@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+export function initGlassLogic() {
     const sections = [
         document.getElementById('section-0'), 
         document.getElementById('section-1'), 
@@ -235,4 +235,4 @@ document.addEventListener('DOMContentLoaded', () => {
         requestAnimationFrame(updateLoop);
     }
     updateLoop();
-});
+}

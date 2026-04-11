@@ -1,0 +1,54 @@
+:root {
+    --accent: #ff4800; /* Оранжевый акцент */
+    --bg-dark: #050505;
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    margin: 0;
+    background-color: #000;
+    color: #fff;
+    font-family: 'Manrope', sans-serif;
+}
+
+/* --- 1. ШУМ (NOISE) - УСИЛЕННЫЙ --- */
+/* Используем repeating-linear-gradient + filter для жесткого зерна */
+.noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.12; /* Сильнее непрозрачность */
+    background: url('https://grainy-gradients.vercel.app/noise.svg'); /* Или base64, если нужно локально */
+    filter: contrast(170%) brightness(100%);
+    mix-blend-mode: overlay;
+}
+
+/* --- 2. ФОНОВЫЙ ГРАДИЕНТ (HERO) --- */
+.hero-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #000000 80%);
+    z-index: -1;
+}
+
+/* Дополнительное пятно света за текстом */
+.glow-spot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(255, 72, 0, 0.15) 0%, rgba(0,0,0,0) 70%);
+    filter: blur(80px);
+    z-index: -1;
+}
+
+/* --- OVER --- */
